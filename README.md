@@ -47,7 +47,7 @@ date filters or pagination; this first version targets small workspaces.
 
 ## Run with MongoDB
 
-Requirements: Go 1.26.10+, Node 20.19+ (22 recommended), npm, MongoDB 6+.
+Requirements: Go 1.26.12+, Node 20.19+ (22 recommended), npm, MongoDB 6+.
 A standalone MongoDB is supported: posting and payments are single-document
 atomic operations, so a replica set is not required.
 

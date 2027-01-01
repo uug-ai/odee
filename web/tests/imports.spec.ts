@@ -16,6 +16,8 @@ test.afterAll(async () => {
 test('drop a PDF, review beside original, save draft, deduplicate and retain after posting', async ({
   page,
 }) => {
+  // The test bills are due on 3 December 2026, so a later date would show them as overdue.
+  await page.clock.setFixedTime('2026-11-15T12:00:00Z')
   await page.goto('/')
   await page.getByRole('button', { name: /Open accounting/ }).click()
   await page
