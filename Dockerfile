@@ -5,7 +5,7 @@ RUN npm ci
 COPY web/ ./
 RUN npm run build
 
-FROM golang:1.26.10-alpine AS server
+FROM golang:1.26.12-alpine@sha256:4d2cf55d41880773be5cf6ad35fbdd53d3555d44e476a7892594482eac973bbe AS server
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download
@@ -13,8 +13,10 @@ COPY cmd/ ./cmd/
 COPY internal/ ./internal/
 RUN CGO_ENABLED=0 GOWORK=off go build -trimpath -ldflags="-s -w" -o /odee ./cmd/odee
 
-FROM alpine:3.23
-RUN apk add --no-cache ca-certificates tzdata poppler-utils tesseract-ocr \
+FROM alpine:3.23@sha256:469c9ea410b9215eaee7976ba6c0639039b444be8e5d638f7abbada189971eb2
+# The upgrade takes the security fixes released after the base image was built.
+RUN apk upgrade --no-cache \
+    && apk add --no-cache ca-certificates tzdata poppler-utils tesseract-ocr \
       tesseract-ocr-data-eng tesseract-ocr-data-nld tesseract-ocr-data-fra \
     && addgroup -g 10001 odee \
     && adduser -D -u 10001 -G odee odee \
